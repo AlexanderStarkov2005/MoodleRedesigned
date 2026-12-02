@@ -2,6 +2,7 @@ using System.Security.Claims;
 using Core.Common.Auth;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.IdentityModel.Tokens;
 using MoodleRedesigned.Domain.User;
 using MoodleRedesigned.Infrastructure;
@@ -21,6 +22,13 @@ public static class AuthenticationConfiguration
             {
                 options.SignIn.RequireConfirmedEmail = false;
                 options.SignIn.RequireConfirmedAccount = false;
+                options.Lockout.MaxFailedAccessAttempts = 5;
+                options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(15);
+                options.Lockout.AllowedForNewUsers = true;
+                options.Password.RequiredLength = 10;
+                options.Password.RequireDigit = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireLowercase = true;
             })
             .AddEntityFrameworkStores<MoodleRedesignedContext>()
             .AddDefaultTokenProviders();
@@ -33,6 +41,8 @@ public static class AuthenticationConfiguration
             })
             .AddJwtBearer(jwtOptions => ConfigureJwtOptions(jwtOptions, authOptions));
 
+        services.AddAuthorization(options => options.AddPolicy("PublicKnowledge", policy => policy.RequireRole("Admin", "Manager", "User", "Guest")));
+        services.AddRateLimiter(options => options.AddFixedWindowLimiter("auth", limiter => { limiter.PermitLimit = 10; limiter.Window = TimeSpan.FromMinutes(1); limiter.QueueLimit = 0; }));
         return services;
     }
     

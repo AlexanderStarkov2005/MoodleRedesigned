@@ -1,7 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using MoodleRedesigned.Domain.User;
+using MoodleRedesigned.Application.User;
+using Microsoft.AspNetCore.Identity;
 using MoodleRedesigned.Infrastructure.Repositories;
 using Npgsql;
 
@@ -24,7 +26,9 @@ public static class ApplicationConfiguration
         
         
         serviceCollection
-            .AddScoped<IUserRepository, UserRepository>();
+            .AddScoped<IUserRepository, UserRepository>()
+            .AddScoped<IUserService, IdentityService>()
+            .AddScoped<IEmailSender, DevelopmentEmailSender>();
         
         return serviceCollection;
     }
