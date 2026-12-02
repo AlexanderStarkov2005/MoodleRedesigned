@@ -26,7 +26,7 @@ public static class OpenApiConfiguration
                 {
                     [new OpenApiSecuritySchemeReference("Bearer", document)] = []
                 });
-                
+
                 ConfigureDisplayComments(swaggerGenOptions);
             });
     }
@@ -42,8 +42,8 @@ public static class OpenApiConfiguration
     private static void ConfigureDisplayComments(SwaggerGenOptions options)
     {
         var baseDirectory = AppContext.BaseDirectory;
-                
-        var projectPrefix = "HunterDiary"; 
+
+        var projectPrefix = "HunterDiary";
 
         var xmlFiles = Directory.EnumerateFiles(baseDirectory, "*.xml")
             .Where(file => Path.GetFileName(file).StartsWith(projectPrefix));

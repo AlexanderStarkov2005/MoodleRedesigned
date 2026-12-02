@@ -12,7 +12,7 @@ public class Program
     public static async Task Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
-        
+
         builder.Services.AddControllers();
 
         builder.Services.AddEndpointsApiExplorer();
@@ -26,33 +26,25 @@ public class Program
             .AddInfrastructureServices(builder.Configuration)
             .AddOpenApi()
             .AddOpenTelemetryServices(builder.Configuration["ServiceName"]!);
-        
+
         builder.Logging
             .AddOpenTelemetryLogging(builder.Configuration["ServiceName"]!);
-        
-        builder.Services.AddProblemDetails(); 
-        
+
+        builder.Services.AddProblemDetails();
+
         var app = builder.Build();
-        
-        if (app.Environment.IsDevelopment())
-        {
-            app.UseOpenApi();
-        }
-        
+
+        if (app.Environment.IsDevelopment()) app.UseOpenApi();
+
         app.UseTraceReaderMiddleware();
         app.UseHttpsRedirection();
         app.UseAuthentication();
         app.UseRateLimiter();
         app.UseAuthorization();
-        
+
         app.MapControllers();
         app.MapPrometheusScrapingEndpoint();
-        
+
         await app.RunAsync();
-        
-        
     }
 }
-
-
-

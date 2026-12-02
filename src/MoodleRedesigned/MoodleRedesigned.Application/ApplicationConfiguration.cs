@@ -9,7 +9,7 @@ public static class ApplicationConfiguration
     {
         serviceCollection
             .AddScoped<IAccessTokenGenerator, AccessTokenGenerator>();
-        
+
         return serviceCollection;
     }
 }

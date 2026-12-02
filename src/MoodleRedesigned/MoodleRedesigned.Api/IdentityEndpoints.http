@@ -4,13 +4,21 @@
 POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
-{"firstName":"Иван","lastName":"Иванов","email":"ivan@example.org","password":"Example12345"}
+{
+  "firstName": "Иван",
+  "lastName": "Иванов",
+  "email": "ivan@example.org",
+  "password": "Example12345"
+}
 
 ### Login (refresh token is returned in HttpOnly cookie)
 POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
-{"email":"ivan@example.org","password":"Example12345"}
+{
+  "email": "ivan@example.org",
+  "password": "Example12345"
+}
 
 ### Guest login
 POST {{baseUrl}}/auth/guest
@@ -25,13 +33,19 @@ Content-Type: application/json
 POST {{baseUrl}}/auth/forgot-password
 Content-Type: application/json
 
-{"email":"ivan@example.org"}
+{
+  "email": "ivan@example.org"
+}
 
 ### Complete password reset
 POST {{baseUrl}}/auth/reset-password
 Content-Type: application/json
 
-{"email":"ivan@example.org","token":"TOKEN_FROM_EMAIL","newPassword":"Updated12345"}
+{
+  "email": "ivan@example.org",
+  "token": "TOKEN_FROM_EMAIL",
+  "newPassword": "Updated12345"
+}
 
 ### Current user sessions (Bearer access token)
 GET {{baseUrl}}/auth/sessions
@@ -46,4 +60,9 @@ PUT {{baseUrl}}/users/me
 Authorization: Bearer ACCESS_TOKEN
 Content-Type: application/json
 
-{"firstName":"Иван","lastName":"Иванов","language":"ru","timeZone":"Asia/Yekaterinburg"}
+{
+  "firstName": "Иван",
+  "lastName": "Иванов",
+  "language": "ru",
+  "timeZone": "Asia/Yekaterinburg"
+}

@@ -16,7 +16,7 @@ public static class AuthenticationConfiguration
         var authOptions = new AuthOptions();
         configuration.Bind(AuthOptions.SectionName, authOptions);
         services.AddSingleton(authOptions);
-        
+
         services
             .AddIdentity<AppUser, AppUserRole>(options =>
             {
@@ -41,11 +41,17 @@ public static class AuthenticationConfiguration
             })
             .AddJwtBearer(jwtOptions => ConfigureJwtOptions(jwtOptions, authOptions));
 
-        services.AddAuthorization(options => options.AddPolicy("PublicKnowledge", policy => policy.RequireRole("Admin", "Manager", "User", "Guest")));
-        services.AddRateLimiter(options => options.AddFixedWindowLimiter("auth", limiter => { limiter.PermitLimit = 10; limiter.Window = TimeSpan.FromMinutes(1); limiter.QueueLimit = 0; }));
+        services.AddAuthorization(options =>
+            options.AddPolicy("PublicKnowledge", policy => policy.RequireRole("Admin", "Manager", "User", "Guest")));
+        services.AddRateLimiter(options => options.AddFixedWindowLimiter("auth", limiter =>
+        {
+            limiter.PermitLimit = 10;
+            limiter.Window = TimeSpan.FromMinutes(1);
+            limiter.QueueLimit = 0;
+        }));
         return services;
     }
-    
+
     private static void ConfigureJwtOptions(JwtBearerOptions options, AuthOptions authOptions)
     {
         options.TokenValidationParameters = new TokenValidationParameters

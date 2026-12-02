@@ -11,25 +11,26 @@ namespace MoodleRedesigned.Infrastructure;
 
 public static class ApplicationConfiguration
 {
-    public static IServiceCollection AddInfrastructureServices(this IServiceCollection serviceCollection,  IConfiguration configuration)
+    public static IServiceCollection AddInfrastructureServices(this IServiceCollection serviceCollection,
+        IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         var dataSourceBuilder = new NpgsqlDataSourceBuilder(connectionString);
-        
-        dataSourceBuilder.EnableDynamicJson(); 
-    
+
+        dataSourceBuilder.EnableDynamicJson();
+
         var dataSource = dataSourceBuilder.Build();
-        
+
         serviceCollection.AddDbContext<MoodleRedesignedContext>(options =>
             options
                 .UseNpgsql(dataSource));
-        
-        
+
+
         serviceCollection
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IUserService, IdentityService>()
             .AddScoped<IEmailSender, DevelopmentEmailSender>();
-        
+
         return serviceCollection;
     }
 }
