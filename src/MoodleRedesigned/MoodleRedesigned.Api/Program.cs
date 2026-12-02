@@ -4,6 +4,7 @@ using Core.Common.Traces.Middleware;
 using MoodleRedesigned.Api.Extensions;
 using MoodleRedesigned.Infrastructure;
 using MoodleRedesigned.Application;
+using MoodleRedesigned.Infrastructure.Seeders;
 
 namespace MoodleRedesigned.Api;
 
@@ -33,6 +34,8 @@ public class Program
         builder.Services.AddProblemDetails();
 
         var app = builder.Build();
+
+        await app.Seed();
 
         if (app.Environment.IsDevelopment()) app.UseOpenApi();
 

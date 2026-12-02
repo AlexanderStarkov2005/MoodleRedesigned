@@ -5,6 +5,7 @@ using MoodleRedesigned.Domain.User;
 using MoodleRedesigned.Application.User;
 using Microsoft.AspNetCore.Identity;
 using MoodleRedesigned.Infrastructure.Repositories;
+using MoodleRedesigned.Infrastructure.Seeders;
 using Npgsql;
 
 namespace MoodleRedesigned.Infrastructure;
@@ -30,6 +31,8 @@ public static class ApplicationConfiguration
             .AddScoped<IUserRepository, UserRepository>()
             .AddScoped<IUserService, IdentityService>()
             .AddScoped<IEmailSender, DevelopmentEmailSender>();
+        
+        serviceCollection.AddScoped<IRoleSeeder, RoleSeeder>();
 
         return serviceCollection;
     }
